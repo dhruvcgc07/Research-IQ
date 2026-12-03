@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ResearchIQ: dark navy and cyan presentation palette. */
+@theme {
+  --color-slate-50: #101929;
+  --color-slate-100: #192537;
+  --color-slate-200: #26364a;
+  --color-slate-300: #60758e;
+  --color-slate-400: #91a5bd;
+  --color-slate-500: #a4b7cd;
+  --color-slate-600: #b9c9dc;
+  --color-slate-700: #d1ddeb;
+  --color-slate-800: #e5edf7;
+  --color-slate-900: #f1f5f9;
+  --color-blue-50: #122b3d;
+  --color-blue-100: #1b3b50;
+  --color-blue-200: #28566b;
+  --color-blue-300: #67e8f9;
+  --color-blue-500: #0891b2;
+  --color-blue-600: #0e7490;
+  --color-blue-700: #155e75;
+  --color-blue-800: #a5f3fc;
+  --color-blue-900: #cffafe;
+  --color-purple-50: #17233c;
+  --color-purple-100: #243356;
+  --color-purple-500: #6366f1;
+  --color-purple-600: #1d4ed8;
+  --color-purple-800: #c7d2fe;
+  --color-purple-900: #e0e7ff;
+}
+
+:root { color-scheme: dark; }
+
+body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-slate-100;
+  background-color: #151e2e;
+  border-color: #27384b;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+.bg-app {
+  background:
+    radial-gradient(ellipse at 12% 0%, #10283c 0%, transparent 50%),
+    radial-gradient(ellipse at 95% 90%, #102438 0%, transparent 40%),
+    #0b1120;
+}
+
+/* Separate surface colors from white foregrounds and status indicators. */
+.bg-white { background-color: #151e2e; }
+.bg-white.rounded-full.w-5, .bg-white.rounded-full.w-2 { background-color: #f1f5f9; }
+.bg-slate-800 { background-color: #26364a; }
+.bg-slate-100 { background-color: #202d40; }
+.bg-slate-200 { background-color: #33465b; }
+.bg-slate-300 { background-color: #435770; }
+.bg-green-100 { background-color: #123e36; }
+.bg-red-50 { background-color: #391e2a; }
+.hover\:bg-red-100:hover { background-color: #532637; }
+.text-green-600 { color: #6ee7b7; }
+.text-red-500, .text-red-600 { color: #fda4af; }
+.text-blue-100 { color: #d9f9ff; }
+.text-blue-500, .text-blue-600, .text-blue-700 { color: #67e8f9; }
+.text-purple-500, .text-purple-600 { color: #a5b4fc; }
+.hover\:text-blue-600:hover { color: #a5f3fc; }
+.hover\:bg-blue-50:hover { background-color: #193b50; }
+.hover\:bg-slate-50:hover { background-color: #1d2c40; }
+.hover\:bg-slate-100:hover { background-color: #293a50; }
+.hover\:bg-slate-200:hover { background-color: #31445a; }
+.bg-blue-600 { background-image: linear-gradient(125deg, #1d4ed8, #0e7490); }
+button.bg-blue-600:hover { background-image: linear-gradient(125deg, #1e40af, #155e75); }
+
+input, textarea {
+  background-color: #101929;
+  color: #f1f5f9;
+}
+input::placeholder, textarea::placeholder { color: #91a5bd; }
+
+.researchiq-logo {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.researchiq-wordmark {
+  color: #e0faff;
+  font-size: 1.5rem;
+  letter-spacing: -0.045em;
+}
+
+.recharts-cartesian-grid line { stroke: #293b50; }
+.recharts-cartesian-axis-tick-value { fill: #a4b7cd; }
+.recharts-tooltip-cursor { fill: #26364a; }
+.recharts-default-tooltip {
+  background-color: #151e2e !important;
+  border: 1px solid #33465b !important;
+  color: #f1f5f9 !important;
+}
+.recharts-tooltip-label { color: #f1f5f9; }
+.recharts-tooltip-item { color: #b9c9dc !important; }
+.overflow-x-auto { scrollbar-color: #28566b #101929 !important; }
+
+::selection { background: #155e75; color: #ecfeff; }
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Voice assistant animations */
+@keyframes slide-in-from-bottom-5 {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.slide-in-from-bottom-5 {
+  animation: slide-in-from-bottom-5 0.3s ease-out;
+}

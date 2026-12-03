@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: researchiq-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 600 app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: DEPLOYMENT_MODE
+        value: "1"
+      - key: DEMO_REQUEST_LIMIT
+        value: "8"
+      - key: DEMO_ACCESS_CODE
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SEC_USER_AGENT
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

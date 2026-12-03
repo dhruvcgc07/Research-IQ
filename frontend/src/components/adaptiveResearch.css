@@ -1,0 +1,101 @@
+.research-kicker { color: #0ea5e9; }
+.research-chart, .research-chart-block { min-width: 0; }
+.research-report .recharts-text { font-size: 11px; }
+.research-company-select, .research-company-select option { color-scheme: dark; background-color: #101929; color: #e5edf7; }
+.research-company-select { border: 1px solid #364c64; max-width: 220px; cursor: pointer; }
+.research-company-select:focus-visible, .research-compare-button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.research-compare-button[aria-pressed="true"] { background: #193b50; border-color: #0891b2; color: #a5f3fc; }
+.research-actions .research-tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 36px; padding: 0 11px; border: 1px solid #304258;
+  border-radius: 8px; background: #192537; color: #dbe7f4;
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.research-actions .research-tool:hover:not(:disabled) { background: #26394d; border-color: #4c7189; }
+.research-actions .research-tool:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.research-actions .research-tool:disabled { opacity: .4; cursor: default; }
+.research-actions .research-arrow { width: 36px; padding: 0; }
+.research-actions .research-save { margin-left: auto; }
+.research-actions select.research-tool { display: inline-block; max-width: 180px; }
+.research-comparison-table th, .research-comparison-table td { overflow-wrap: anywhere; }
+.research-actions:first-child { position: sticky; top: 0; z-index: 5; }
+.research-fact { min-width: 0; overflow-wrap: anywhere; }
+.research-fact p:first-child { text-transform: uppercase; letter-spacing: .055em; font-size: 10px; font-weight: 600; }
+.research-fact p:nth-child(2) { margin: 5px 0; line-height: 1.5; }
+.research-section { min-width: 0; }
+.research-section > h3 { border-bottom: 1px solid #27384b; padding-bottom: 9px; font-size: 1rem; }
+.report-vector-chart { width: 100%; height: auto; display: block; max-width: 100%; }
+.report-donut { max-width: 230px; margin: 0 auto; }
+.chart-label { fill: #a4b7cd; font-size: 13px; }
+.chart-total { fill: #e5edf7; font-size: 24px; font-weight: 700; }
+.chart-gridline { stroke: #36465a; stroke-dasharray: 4 4; }
+.report-horizontal-chart { display: grid; gap: 14px; margin: 14px 0; }
+.report-bar-track { background: #26364a; height: 10px; border-radius: 4px; margin-top: 5px; overflow: hidden; }
+.report-bar-fill { height: 100%; border-radius: 4px; }
+.partner-network { text-align: center; margin: 16px 0; }
+.partner-network-hub { background: #193b50; border: 1px solid #0891b2; border-radius: 8px; padding: 12px; font-weight: 600; }
+.partner-network-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px 0 4px; }
+.partner-network-names span { padding: 6px 10px; border: 1px solid #36506a; border-radius: 5px; font-size: 12px; }
+.report-markdown ul, .report-markdown ol { padding-inline-start: 1.2em; margin: .5em 0; }
+.report-markdown ul { list-style: disc; }
+.report-markdown ol { list-style: decimal; }
+.report-markdown li + li { margin-top: .4em; }
+.report-markdown p + p { margin-top: .55em; }
+@media print {
+  @page { margin: 7mm 9mm 10mm; size: A4; background-color: #fff; color: #475569; @top-left { content: ""; } @top-center { content: ""; } @top-right { content: ""; } @bottom-left { content: "ResearchIQ"; font-size: 8pt; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; } }
+  html, body, #root, .research-app, .research-shell { color-scheme: light !important; background: #fff !important; color: #172033 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0 !important; }
+  .research-shell-header, .research-chat, .research-actions, .research-app > :not(.research-shell) { display: none !important; }
+  .research-app, .research-shell, .research-shell > main, .research-layout, .research-layout > div, .research-report { display: block; padding: 0 !important; width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; position: static !important; }
+  .research-report { background: #fff !important; box-shadow: none !important; border: 0 !important; font-size: 10pt; }
+  .research-report * { color: #172033 !important; border-color: #d6dce5 !important; }
+  .research-report .bg-white { background: #fff !important; }
+  .research-report .research-cover { background: #fff !important; padding: 12px !important; border-radius: 8px; border-top: 4px solid #0e7490 !important; break-inside: avoid; }
+  .research-report .research-kicker { color: #0e7490 !important; }
+  .research-report main { padding: 0 !important; }
+  .research-report .research-section { background: #fff !important; margin-top: 10px !important; padding: 12px !important; box-shadow: none !important; border-color: #d6dce5 !important; break-inside: auto; }
+  .research-report .research-section h3 { font-size: 13pt; color: #172033 !important; break-after: avoid; }
+  .research-report [class*="bg-slate-50"], .research-report [class*="bg-blue-50"] { background: #f3f6fa !important; }
+  .research-report .text-slate-500, .research-report .text-slate-600 { color: #475569 !important; }
+  .research-report a { color: #075985 !important; text-decoration: underline; overflow-wrap: anywhere; }
+  .research-report .research-split { display: block; }
+  .research-report .research-split > * + * { margin-top: 12px; }
+  .research-report .research-chart .recharts-responsive-container { max-width: 100% !important; }
+  .research-report .research-chart svg.recharts-surface { max-width: 100% !important; height: auto; }
+  .research-report .research-comparison-table { overflow: visible !important; }
+  .research-comparison-table table { table-layout: fixed; }
+  .research-comparison-table td { min-width: 0 !important; }
+  .research-comparison-table tr { break-inside: avoid; }
+  .research-report .research-chart, .research-report .research-chart-block, .research-report .rounded-lg { break-inside: avoid; }
+  .research-report .recharts-text { fill: #475569 !important; font-size: 10px; }
+  .research-report .recharts-cartesian-grid line { stroke: #d6dce5 !important; }
+  .research-report .recharts-tooltip-wrapper { display: none !important; }
+  .research-report .text-xs { font-size: 8pt !important; line-height: 1.35; }
+  .research-report .text-sm { font-size: 9pt !important; line-height: 1.4; }
+  .research-report .report-source, .research-report .report-references { display: none !important; }
+  .research-report .report-vector-chart { break-inside: avoid; width: 100%; max-height: 215px; }
+  .research-report .report-donut { max-width: 190px; }
+  .research-report .chart-label, .research-report .chart-total { fill: #334155 !important; }
+  .research-report .chart-gridline { stroke: #cbd5e1 !important; }
+  .research-report .report-bar-track { background: #e2e8f0 !important; }
+  .research-report .partner-network-hub { background: #e0f2fe !important; }
+  .research-report .report-horizontal-row { break-inside: avoid; }
+  .research-report .research-section { margin-top: 8px !important; }
+  .research-report .research-facts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .research-report .research-chart-block { break-inside: avoid; }
+  .research-report .research-section h3 { break-after: avoid-page; }
+  .research-report .research-financial-grid { display: block; }
+  .research-report .research-financial-grid > .research-section { break-inside: avoid; }
+  .research-report .research-cover { break-inside: auto; }
+  .research-report a { display: none !important; }
+  .research-report main > * + * { margin-top: 7px !important; }
+  .research-report .research-section { padding: 9px !important; }
+  .research-report .research-cover { padding: 9px !important; }
+  .research-report .research-facts { gap: 6px; margin-top: 10px !important; }
+  .research-report .research-fact { padding: 8px !important; break-inside: avoid; }
+  .research-report .research-financial-heading { break-after: avoid-page; }
+  .research-report .research-financial-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; break-inside: avoid; }
+  .research-report .research-financial-grid .report-vector-chart { max-height: 175px; }
+  .research-report .research-section .space-y-3 > * + * { margin-top: 6px !important; }
+  .research-report .research-section h3 { margin-bottom: 6px !important; padding-bottom: 5px; }
+  .research-report .research-section .p-3 { padding: 8px !important; }
+}

@@ -1,0 +1,67 @@
+// Optional integration smoke test: uses a local Vite server and mocked API.
+// Run with Playwright installed (or set PLAYWRIGHT_MODULE to its absolute path).
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const output=process.env.TEST_OUTPUT||process.cwd();
+const fixture=(name,i)=>({name, industry:"Technology services", ceo:"Example CEO", founded:"1998", headquarters:"Example City", revenue:`USD ${i*100} million (FY 2025)`, employees:"1,000", net_income:`USD ${i*20} million`,company_overview:{text:`${name} provides business software and cloud computing.`,source_url:"https://example.org/profile"},fact_evidence:{revenue:{source_url:"https://example.org/report",period_end:"2025-12-31"}},revenue_trend:[{year:"2023",revenue:80*i,currency:"USD"},{year:"2024",revenue:90*i,currency:"USD"},{year:"2025",revenue:100*i,currency:"USD"}],net_income_trend:[{year:"2023",net_income:10*i,currency:"USD"},{year:"2024",net_income:-5*i,currency:"USD"},{year:"2025",net_income:20*i,currency:"USD"}],calculated_metrics:{net_margin:{value:20,period:"2025"},revenue_growth:{value:11.11,period:"2025"}},business_segments:[{name:"Cloud computing",source_url:"https://example.org/segments"}],segment_revenue:[{name:"Cloud",revenue:60*i,period_end:"2025-12-31"},{name:"Software",revenue:40*i,period_end:"2025-12-31"}],competitor_details:[{name:"Example Rival",segments:["Cloud computing"],evidence_quote:"Reported overlap in cloud services.",source_url:"https://example.org/rival",confidence:"reported_single_source"}],partner_details:[{name:"Example Partner",relationship_type:"Technology collaboration",evidence_quote:"Reported joint technology partnership.",source_url:"https://example.org/partner",confidence:"primary_source"}],recent_developments:[{title:"Example announces software update",evidence_quote:"A public announcement describes the update.",source_url:"https://example.org/news"}],sources:[{url:"https://example.org/report",title:"Annual report",topic:"financials"}]});
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,headless:true,args:["--no-sandbox"]});
+  try {
+    const page=await browser.newPage({viewport:{width:1365,height:768}});
+    const errors=[];page.on("pageerror",e=>errors.push(e.message));
+    await page.addInitScript(()=>{localStorage.setItem("onboarding_completed","true");localStorage.setItem("user_preferences",JSON.stringify({verbosity:"balanced",voiceEnabled:false,showSuggestions:true}));});
+    let calls=0;
+    await page.route("http://localhost:5000/api/chat",async route=>{const index=++calls;await new Promise(r=>setTimeout(r,300));const company=fixture(index===1?"Example One":"Example Two",index);if(index===2){company.partner_details.push({name:"Example Agency",relationship_type:"Strategic partner",evidence_quote:"Reported strategic partnership.",source_url:"https://example.org/agency",confidence:"primary_source"});for(let i=0;i<5;i++)company.competitor_details.push({name:`Example Rival ${i+2}`,segments:[i%2?"Cloud computing":"Enterprise software"],evidence_quote:"Reported overlap in the shared business area.",source_url:"https://example.org/other",confidence:"reported_single_source"});}await route.fulfill({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:JSON.stringify({company,chat_reply:"Research is ready",suggestions:[]})});});
+    await page.goto(process.env.TEST_URL||"http://127.0.0.1:5178");
+    await page.getByPlaceholder("e.g., About Google or Microsoft revenue").fill("About Example One");
+    await page.getByRole("button",{name:"Search",exact:true}).click();
+    await page.getByRole("heading",{name:"Example One",exact:true}).waitFor();
+    await page.getByPlaceholder("Type your message...").fill("About Example Two");
+    await page.getByPlaceholder("Type your message...").press("Enter");
+    await page.getByRole("heading",{name:"Example Two",exact:true}).waitFor();
+    assert.equal(calls,2);
+    assert.equal(await page.getByText("Suggested Actions:",{exact:true}).count(),0);
+    assert.equal(await page.getByRole("button",{name:"Refresh",exact:true}).count(),0);
+    assert.equal(await page.locator(".research-actions").getByRole("button",{name:"Generate Best Plan",exact:true}).count(),1);
+    assert.equal(await page.locator(".research-shell-header").getByRole("button",{name:"Documentation",exact:true}).count(),1);
+    const picker=page.getByRole("combobox",{name:"Choose researched company"});
+    const color=await picker.locator("option").first().evaluate(el=>getComputedStyle(el).backgroundColor);
+    assert.equal(color,"rgb(16, 25, 41)");
+    await page.getByRole("button",{name:"Compare companies",exact:true}).click();
+    await page.getByRole("heading",{name:"Company comparison",exact:true}).waitFor();
+    assert.equal(await page.locator(".research-comparison-table thead th").count(),3);
+    assert.equal(await page.locator(".research-cover").count(),0);
+    await page.screenshot({path:path.join(output,"comparison-smoke.png")});
+    await page.emulateMedia({media:"print"});
+    await page.pdf({path:path.join(output,"comparison-smoke.pdf"),format:"A4",printBackground:true,displayHeaderFooter:false,preferCSSPageSize:true});
+    await page.emulateMedia({media:"screen"});
+    await page.getByRole("button",{name:"Back to company"}).click();
+    await picker.selectOption("0");
+    await page.getByRole("heading",{name:"Example One",exact:true}).waitFor();
+    await page.getByPlaceholder("Type your message...").fill("Compare companies");
+    await page.getByPlaceholder("Type your message...").press("Enter");
+    await page.getByRole("heading",{name:"Company comparison",exact:true}).waitFor();
+    assert.equal(calls,2,"comparison should not call paid research providers");
+    await page.getByRole("button",{name:"Back to company"}).click();
+    assert.equal(await page.locator(".report-source:visible").count()>0,true);
+    await page.screenshot({path:path.join(output,"dashboard-smoke.png")});
+    await page.emulateMedia({media:"print"});
+    assert.equal(await page.locator(".report-source:visible").count(),0);
+    assert.equal(await page.locator(".report-references:visible").count(),0);
+    assert.equal(await page.locator(".research-chat:visible").count(),0);
+    const bg=await page.locator(".research-report").evaluate(el=>getComputedStyle(el).backgroundColor);
+    assert.equal(bg,"rgb(255, 255, 255)");
+    fs.mkdirSync(output,{recursive:true});
+    await page.pdf({path:path.join(output,"report-smoke.pdf"),format:"A4",printBackground:true,displayHeaderFooter:false,preferCSSPageSize:true});
+    await page.emulateMedia({media:"screen"});
+    await picker.selectOption("1");
+    await page.getByRole("heading",{name:"Example Two",exact:true}).waitFor();
+    assert.equal(await page.locator(".report-donut").count(),1);
+    await page.emulateMedia({media:"print"});
+    await page.pdf({path:path.join(output,"long-report-smoke.pdf"),format:"A4",printBackground:true,displayHeaderFooter:false,preferCSSPageSize:true});
+    assert.deepEqual(errors,[]);
+    console.log("PASS: research navigation, dark dropdown, comparison button and chat, no extra API calls, white PDF without links, no runtime errors");
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
