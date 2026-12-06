@@ -19,12 +19,6 @@
   <img src="https://img.shields.io/badge/Serper_API-34A853?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/SEC_EDGAR-003366?style=for-the-badge"/>
 
-  <br/><br/>
-
-  <a href="https://research-iq-teal.vercel.app/">
-    <img src="https://img.shields.io/badge/Live_Demo-ResearchIQ-blue?style=for-the-badge&logo=vercel"/>
-  </a>
-
 </div>
 
 ---
